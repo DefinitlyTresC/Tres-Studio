@@ -90,6 +90,7 @@ public/
 ├── plugins/                ← DROP pyRevit releases here → listed on /labs/plugins
 ├── mv8/grav.js · mv/sketch.js · v2-tokens.css ← exhibit engines/tokens (restored)
 ├── ts.js                   ← THE tracking bootstrap (Umami+Clarity+visitor id)
+├── og.png                  ← the share picture for link previews (see Deploy)
 └── _redirects              ← both eras of legacy URLs → clean 301s
 netlify/
 └── functions/pulse.mjs     ← visitor counter (Netlify Blobs)
@@ -139,6 +140,15 @@ Redirects ship from `public/_redirects`; the era-1 query links
 While Netlify still runs in parallel, it builds the same commit and reads
 `netlify.toml` (which maps `/api/pulse` to `netlify/functions/pulse.mjs`).
 Both go away once the Netlify plan is cancelled.
+
+**Share picture (link previews).** `public/og.png` is what shows when a
+tres.studio link is texted or posted: the home page's letter field, with
+bars of the page's own `#101010` left and right to make the 1200:630 shape.
+Every page names it in its `<head>` (three `og:image` lines; search for
+`og:image`). Netlify used to add a picture of its own; Cloudflare does not,
+so the site carries one. To change it, replace the file with a picture of
+the same shape and, if its pixel size differs, update the width and height
+lines.
 
 Open items live in REBRAND.md's top section (SEO/noindex pass is the big
 one) and ASSETS-NEEDED.md.
