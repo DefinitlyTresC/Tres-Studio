@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/api/pulse", "/project.html", "/category.html"],
+  "exclude": []
+}

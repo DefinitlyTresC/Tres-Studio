@@ -130,8 +130,15 @@ npm run preview   # serve dist/ locally
 
 ## Deploy
 
-Push `main` → Netlify builds (`npm run build`, publishes `dist/`). Redirects
-ship from `netlify.toml` / `public/_redirects`.
+Push `main` → Cloudflare Pages builds (`npm run build`, publishes `dist/`).
+Redirects ship from `public/_redirects`; the era-1 query links
+(`/project.html?id=…`, `/category.html?cat=…`) and the visit counter
+(`/api/pulse`, Cloudflare D1 database bound as `COUNTER`) live in
+`functions/`. `public/_routes.json` keeps every other request static (free).
+
+While Netlify still runs in parallel, it builds the same commit and reads
+`netlify.toml` (which maps `/api/pulse` to `netlify/functions/pulse.mjs`).
+Both go away once the Netlify plan is cancelled.
 
 Open items live in REBRAND.md's top section (SEO/noindex pass is the big
 one) and ASSETS-NEEDED.md.

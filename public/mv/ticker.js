@@ -9,7 +9,8 @@
    until a reload, a navigation, or the theme toggle rescues you — and the
    count of sins resets (only once red actually engaged).
 
-   Counting rules unchanged from edition two: /.netlify/functions/pulse,
+   Counting rules unchanged from edition two: /api/pulse (Cloudflare
+   Pages Function; on Netlify netlify.toml maps it to the old function),
    one session id per tab, excluded browsers (localStorage ts_off, set on
    /me) and webdriver clients send x=1 — they see the number, they are not
    in it. Reduced motion: a plain <span>, no events, no theatrics.
@@ -87,7 +88,7 @@
     try { cached = parseInt(localStorage.getItem('ts_v3_ticker') || '0', 10) || 0; } catch (e) {}
     if (cached > 0) reveal(cached);
   }, 3500);
-  fetch('/.netlify/functions/pulse?sid=' + encodeURIComponent(sid) + (OFF ? '&x=1' : ''), { cache: 'no-store' })
+  fetch('/api/pulse?sid=' + encodeURIComponent(sid) + (OFF ? '&x=1' : ''), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (data) {
       if (!data || typeof data.total !== 'number') return;

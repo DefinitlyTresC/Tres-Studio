@@ -1,78 +1,70 @@
 # ─────────────────────────────────────────────────────────────
 # Redirects (301 permanent), two eras deep.
 #
-# ORDER MATTERS — Netlify processes the first matching rule and stops.
-# Query-param rules must come before the bare fallbacks, and specific
-# rules before their generic captures.
+# This one file is read by BOTH hosts during the Cloudflare move
+# (Cloudflare Pages and Netlify), so it uses only what both understand:
+#   [from] [to] 301   — no "!" (Pages has no force flag; on Netlify the
+#   rules work the same without it, since none of these paths is a real
+#   file in dist/), and no query-string matching (Pages cannot do it).
 #
-# Netlify query matching: `cat=:cat` matches ONLY when the query string is
-# exactly that one param (no others). Legacy URLs only ever carried a single
-# id= / cat= param, so exact matching is correct here; the bare rules below
-# catch paramless hits.
+# ORDER MATTERS — both hosts use the first matching rule. Specific rules
+# come before their generic captures.
+#
+# Era-1 query links (/project.html?id=…, /category.html?cat=…) are NOT
+# here: on Cloudflare functions/project.html.js + category.html.js handle
+# them, on Netlify the rules in netlify.toml do.
 # ─────────────────────────────────────────────────────────────
 
 # ── Era 1: the pre-Astro static site (.html URLs) ────────────
-# Project detail: /project.html?id=<slug>  →  /project/<slug>
-/project.html   id=:id            /project/:id    301!
-
-# Category listing: architecture lives in /work, everything else in /archive.
-/category.html  cat=lab           /lab            301!
-/category.html  cat=architecture  /work           301!
-/category.html  cat=:cat          /work           301!
-
-# Bare (paramless) fallbacks — must follow the param rules above.
-/project.html                     /               301!
-/category.html                    /work           301!
-
 # Static page renames.
-/about.html                       /about          301!
-/resume.pdf                       /resume         301!
-/portfolio.pdf                    /work           301!
-/lab.html                         /lab            301!
-/privacy.html                     /privacy        301!
+/about.html                       /about          301
+/resume.pdf                       /resume         301
+/portfolio.pdf                    /work           301
+/lab.html                         /lab            301
+/privacy.html                     /privacy        301
 
 # Old clean-URL category pages (retired in V3.0).
-/architecture                     /work           301!
-/personal                         /work           301!
+/architecture                     /work           301
+/personal                         /work           301
 
 # The archive folded into /work (Lab V3.1, 2026-07-20).
-/archive                          /work           301!
+/archive                          /work           301
 
 # ── Era 2: the multiverse (2026-07-03 → 2026-07-20) ──────────
 # Seven universes lived at /1/../6/ and /8/; V3.0 collapsed them into the
 # one site (the old universe 2). Same page, no matter which door you knew.
-/1/work        /work            301!
-/1/archive     /work            301!
-/1/about       /about           301!
-/1/project/*   /project/:splat  301!
-/1/*           /                301!
-/2/work        /work            301!
-/2/archive     /work            301!
-/2/about       /about           301!
-/2/project/*   /project/:splat  301!
-/2/*           /                301!
-/3/work        /work            301!
-/3/archive     /work            301!
-/3/about       /about           301!
-/3/project/*   /project/:splat  301!
-/3/*           /                301!
-/4/work        /work            301!
-/4/archive     /work            301!
-/4/about       /about           301!
-/4/project/*   /project/:splat  301!
-/4/*           /                301!
-/5/work        /work            301!
-/5/archive     /work            301!
-/5/about       /about           301!
-/5/project/*   /project/:splat  301!
-/5/*           /                301!
-/6/work        /work            301!
-/6/archive     /work            301!
-/6/about       /about           301!
-/6/project/*   /project/:splat  301!
-/6/*           /                301!
-/8/work        /work            301!
-/8/archive     /work            301!
-/8/about       /about           301!
-/8/project/*   /project/:splat  301!
-/8/*           /                301!
+/1/work        /work            301
+/1/archive     /work            301
+/1/about       /about           301
+/1/project/*   /project/:splat  301
+/1/*           /                301
+/2/work        /work            301
+/2/archive     /work            301
+/2/about       /about           301
+/2/project/*   /project/:splat  301
+/2/*           /                301
+/3/work        /work            301
+/3/archive     /work            301
+/3/about       /about           301
+/3/project/*   /project/:splat  301
+/3/*           /                301
+/4/work        /work            301
+/4/archive     /work            301
+/4/about       /about           301
+/4/project/*   /project/:splat  301
+/4/*           /                301
+/5/work        /work            301
+/5/archive     /work            301
+/5/about       /about           301
+/5/project/*   /project/:splat  301
+/5/*           /                301
+/6/work        /work            301
+/6/archive     /work            301
+/6/about       /about           301
+/6/project/*   /project/:splat  301
+/6/*           /                301
+/8/work        /work            301
+/8/archive     /work            301
+/8/about       /about           301
+/8/project/*   /project/:splat  301
+/8/*           /                301

@@ -1,6 +1,10 @@
 # Astro static build. Netlify runs the build and publishes dist/.
 # V3.0 (2026-07-20): the multiverse edge function (roll.js) is gone — "/"
 # is a plain static page now. The pulse visitor counter stays.
+#
+# Cloudflare move (2026-12): the site now also builds on Cloudflare Pages.
+# This file only matters while Netlify still serves tres.studio; delete it
+# (and netlify/) once the Netlify plan is gone. Cloudflare ignores it.
 [build]
   command = "npm run build"
   publish = "dist"
@@ -8,6 +12,53 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# The counter's new address is /api/pulse (functions/api/pulse.js on
+# Cloudflare). On Netlify the same address quietly runs the old function.
+[[redirects]]
+  from = "/api/pulse"
+  to = "/.netlify/functions/pulse"
+  status = 200
+  force = true
+
+# ── Era 1: the pre-Astro static site (.html URLs), query-param rules ──
+# Moved here from public/_redirects: Cloudflare Pages' _redirects cannot
+# match query strings, so on Cloudflare functions/project.html.js and
+# functions/category.html.js do this job. Netlify reads _redirects first,
+# then these, in order. Query matching is exact (that one param only).
+[[redirects]]
+  from = "/project.html"
+  to = "/project/:id"
+  status = 301
+  force = true
+  query = {id = ":id"}
+
+[[redirects]]
+  from = "/category.html"
+  to = "/lab"
+  status = 301
+  force = true
+  query = {cat = "lab"}
+
+[[redirects]]
+  from = "/category.html"
+  to = "/work"
+  status = 301
+  force = true
+  query = {cat = ":cat"}
+
+# Bare (paramless) fallbacks — must follow the param rules above.
+[[redirects]]
+  from = "/project.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/category.html"
+  to = "/work"
+  status = 301
+  force = true
 
 # Function source never lands in dist/, but keep the guard just in case
 # anything copies it through.
