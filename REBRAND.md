@@ -1,6 +1,6 @@
 # tres.studio — the living log
 
-## 🔶 ABOUT: A FAMILY TREE TILE + /family — 2026-12-06, built on `about-family-tile`, not shipped (Tres: a third tile next to photography and art that opens his live family tree)
+## ✅ ABOUT: A FAMILY TREE TILE + /family — 2026-12-06 (Tres: a third tile next to photography and art that opens his live family tree)
 
 - **The tile:** a third floating card on About, captioned `family tree`,
   opening `/family`. Instead of a photo it wears a small inline drawing of
