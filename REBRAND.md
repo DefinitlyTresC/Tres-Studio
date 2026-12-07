@@ -1,5 +1,22 @@
 # tres.studio — the living log
 
+## 🔶 ABOUT: A FAMILY TREE TILE + /family — 2026-12-06, built on `about-family-tile`, not shipped (Tres: a third tile next to photography and art that opens his live family tree)
+
+- **The tile:** a third floating card on About, captioned `family tree`,
+  opening `/family`. Instead of a photo it wears a small inline drawing of
+  the tree (name cards, elbow lines, one card outlined as "you"), in the
+  page's ink and paper, so it follows light / dark / red. Same well, same
+  physics, same click-vs-drag, keyboard reachable. Wide home 74/84.
+- **Phones:** the three cards sit in one row under the links (20/82,
+  50/85, 80/82), which moves photography and art on narrow screens. Below
+  360px the cards step down to 84px so the row still fits with room to spare.
+- **/family:** one slim line (`← about` left, `family.tres.studio` right)
+  and one sheet below it: the family site's own embed view in a frame, on
+  that site's paper (#F3F2EE) in every theme. The page never scrolls; the
+  tree drags and zooms inside. The address doubles as the way out if the
+  frame ever fails. The family site only allows tres.studio to frame it,
+  so the sheet shows on the live domain only.
+
 ## ✅ V3.2.3 — THE FULL AUDIT — 2026-07-21 (Tres: "fully audit, check and bug check and clean up, stress test")
 
 **41-agent audit (6 finder lenses, every finding adversarially verified:

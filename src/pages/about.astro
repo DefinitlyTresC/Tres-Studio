@@ -1,20 +1,22 @@
 ---
 // About — the personal page. V3.2: every line of text is pinned; only the
-// name (display art, rubberbanded) and the two icon-cards float. Photography
-// + art live here now, not on /work.
+// name (display art, rubberbanded) and the three icon-cards float. Photography
+// + art live here now, not on /work; the family tree opens /family (the live
+// public tree in a frame) and wears a drawing instead of a photo.
 import { getCollection } from 'astro:content';
 import { joinUrl } from '../lib/cloudinary';
 
 // Icon-card homes: percents of the room. x/y = wide screens; xn/yn = narrow
-// (<=640px), a row parked beneath the acts (the room's narrow bottom padding
-// reserves the band).
+// (<=640px), one row of three parked beneath the acts (the room's narrow
+// bottom padding reserves the band).
 const all = (await getCollection('projects')).map((e) => e.data);
 const ICONS = [
-  { slug: 'photography', cap: 'photography', x: 80, y: 30, xn: 32, yn: 82 },
-  { slug: 'personalart', cap: 'art — drawings & sketches, early high school', x: 84, y: 58, xn: 68, yn: 85 },
+  { slug: 'photography', cap: 'photography', x: 80, y: 30, xn: 20, yn: 82 },
+  { slug: 'personalart', cap: 'art — drawings & sketches, early high school', x: 84, y: 58, xn: 50, yn: 85 },
+  { slug: 'family', cap: 'family tree', href: '/family', tree: true, x: 74, y: 84, xn: 80, yn: 82 },
 ].map((i) => {
   const p = all.find((q) => q.slug === i.slug);
-  return { ...i, hero: p ? joinUrl(p.heroImage, 'w_500', 'image') : null };
+  return { ...i, hero: !i.tree && p ? joinUrl(p.heroImage, 'w_500', 'image') : null };
 });
 ---
 
@@ -55,7 +57,7 @@ const ICONS = [
       {ICONS.map((i) => (
         <a
           class="icon"
-          href={'/project/' + i.slug}
+          href={i.href ?? '/project/' + i.slug}
           draggable="false"
           data-zg
           data-zg-slim
@@ -66,8 +68,24 @@ const ICONS = [
           data-home-yn={i.yn}
           style={`--hx:${i.x}; --hy:${i.y}; --hxn:${i.xn}; --hyn:${i.yn};`}
         >
-          <span class="icon-in">
-            {i.hero && <img src={i.hero} alt="" loading="lazy" decoding="async" />}
+          <span class="icon-in">{/* keep the next two expressions on one line: a break there changes the existing tiles' built HTML (and so does moving this comment onto its own line) */}
+            {i.hero && <img src={i.hero} alt="" loading="lazy" decoding="async" />}{i.tree && (
+              <svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                  <g opacity=".45">
+                    <path d="M40 21.5h6M43 21.5V44.5M54 50h6M57 50V65.5" />
+                    <path d="M39 73v-5a2.5 2.5 0 0 1 2.5-2.5h23a2.5 2.5 0 0 1 2.5 2.5v5" />
+                  </g>
+                  <g class="cards" stroke-opacity=".4">
+                    <rect x="18" y="16" width="22" height="11" rx="3" /><rect x="46" y="16" width="22" height="11" rx="3" />
+                    <rect x="32" y="44.5" width="22" height="11" rx="3" /><rect x="60" y="44.5" width="22" height="11" rx="3" />
+                    <rect x="28" y="73" width="22" height="11" rx="3" />
+                  </g>
+                  <rect class="you" x="56" y="73" width="22" height="11" rx="3" stroke-width="1.5" />
+                  <path opacity=".5" d="M22 21.5h9M50 21.5h9M36 50h9M64 50h9M32 78.5h9M60 78.5h9" />
+                </g>
+              </svg>
+            )}
             <span class="cap">{i.cap}</span>
           </span>
         </a>
@@ -140,7 +158,10 @@ const ICONS = [
       }
       .sim .icon { left: 0; top: 0; translate: none; will-change: transform; }
       .icon-in { display: block; }
-      .icon img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 70%; border-radius: 14px; border: 1px solid var(--hair); background: var(--tint); }
+      /* one well for the photos and the family-tree drawing */
+      .icon img, .icon .mark { display: block; width: 100%; aspect-ratio: 1; border-radius: 14px; border: 1px solid var(--hair); background: var(--tint); }
+      .icon img { object-fit: cover; object-position: 50% 70%; }
+      .icon .mark rect { fill: var(--paper); } /* cards are paper: no line shows through */
       .cap { display: block; margin-top: 7px; font-family: 'Space Mono', monospace; font-size: 9.5px; letter-spacing: 0.06em; line-height: 1.5; color: var(--faint); }
 
       @media (max-width: 640px) {
@@ -156,6 +177,11 @@ const ICONS = [
         .lede { font-size: 11.5px; letter-spacing: 0.06em; } /* one line */
         .hey { font-size: 14px; }
         .acts { gap: 18px; font-size: 12px; } /* one row, all four */
+      }
+      /* the row of three needs 3 × 96px + gaps + margins — below 360px the
+         cards step down a size so none touch or leave the window */
+      @media (max-width: 359.98px) {
+        .icon { width: 84px; }
       }
 
       @media (hover: hover) and (pointer: fine) {
